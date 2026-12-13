@@ -44,6 +44,20 @@ Rồi mở 2 file đó lên sửa:
 - Điền **Gemini API key** và các khoá/tuỳ chọn khác.
 - Giữ MỌI khoá, mật khẩu, token TRONG `.env`. Không bao giờ ghi khoá thật vào `config.toml` hay bất kỳ file nào sẽ lên GitHub.
 
+### Lấy Gemini API key
+
+1. Vào **https://aistudio.google.com/apikey** rồi đăng nhập bằng tài khoản Google.
+2. Bấm **Create API key** (Tạo khoá API).
+   - Nếu được hỏi chọn project, cứ chọn project mặc định hoặc bấm tạo project mới — tên gì cũng được.
+3. Nó hiện ra một chuỗi bắt đầu bằng **`AIza...`** — đó là key. Bấm **Copy**.
+4. Mở file `.env`, dán key vào biến **`HERMES_API_SERVER_KEY`** (bot và các script review đều đọc key Gemini ở biến này):
+   ```
+   HERMES_API_SERVER_KEY=AIza...dán_key_vào_đây
+   ```
+5. Lưu file. Xong.
+
+> 💡 Key này **miễn phí** cho mức dùng cá nhân (có hạn mức request/ngày). Đừng chia sẻ key hay đưa lên GitHub. Nếu chạy 2 bot thì nên mỗi bot một key riêng (xem phần 7).
+
 > Các file sau là **dữ liệu riêng của từng máy**, đã được `.gitignore`, đừng đưa lên GitHub:
 > `config.toml`, `.env`, `credentials.json`, `bot.db`, `prompt.txt`, `guardrails.md`, `people.json`, `config/bots.json`.
 
