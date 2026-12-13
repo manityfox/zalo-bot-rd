@@ -1,0 +1,93 @@
+{
+  "name": "abs-zalo-bot",
+  "version": "0.7.2",
+  "type": "module",
+  "description": "ABS Zalo Agent Engine — Free, Transparent & Autonomous Zalo AI Agent Engine for Hermes, Claude Code & Codex. Dual Personal QR + Official OA, Group Administration, Lead Intel, Polls, Reactions & MCP Server.",
+  "author": "teddiesloco",
+  "license": "MIT",
+  "keywords": [
+    "zalo",
+    "zalo-agent",
+    "zalo-bot",
+    "ai-agent",
+    "ai-agents",
+    "hermes-agent",
+    "claude-code",
+    "codex",
+    "mcp",
+    "model-context-protocol",
+    "zca-js",
+    "chatbot",
+    "lead-generation",
+    "vietnam",
+    "official-account",
+    "personal-qr",
+    "autonomous-agent",
+    "open-source"
+  ],
+  "homepage": "https://github.com/teddiesloco/abs-zalo-bot#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/teddiesloco/abs-zalo-bot.git"
+  },
+  "bugs": {
+    "url": "https://github.com/teddiesloco/abs-zalo-bot/issues"
+  },
+  "files": [
+    "src/",
+    "mcp/",
+    "scripts/",
+    "hermes-plugin/",
+    "config/bots.example.json",
+    "config.toml",
+    ".env.example",
+    "setup.bat",
+    "start.bat",
+    "setup.ps1",
+    "install.sh",
+    "setup.sh",
+    "Dockerfile",
+    "docker-compose.yml",
+    "README.md",
+    "SECURITY.md",
+    "LICENSE"
+  ],
+  "bin": {
+    "zalo-personal-mcp": "mcp/server.js"
+  },
+  "scripts": {
+    "start": "node src/cli.js serve",
+    "dev": "node --watch src/cli.js serve",
+    "self-check": "node src/cli.js self-check",
+    "status": "node src/cli.js status",
+    "qr": "node src/cli.js qr",
+    "onboarding": "node src/cli.js onboarding",
+    "digest": "node src/cli.js digest",
+    "backfill": "node src/cli.js backfill",
+    "mcp": "node mcp/server.js",
+    "setup": "node scripts/setup.js setup",
+    "install:locked": "npm ci",
+    "doctor": "node scripts/setup.js doctor",
+    "dashboard-info": "node scripts/setup.js dashboard-info",
+    "smoke": "node scripts/battle-smoke.js",
+    "battle": "node scripts/battle-smoke.js",
+    "validate-config": "node scripts/public-gate.js validate-config",
+    "secret-scan": "node scripts/public-gate.js secret-scan",
+    "syntax-check": "node scripts/public-gate.js syntax-check",
+    "test": "node --test test/*.test.js",
+    "cold": "npm test && npm run validate-config && npm run secret-scan && npm run syntax-check && npm run self-check && npm run smoke"
+  },
+  "engines": {
+    "node": ">=22.5"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.30.0",
+    "@resvg/resvg-js": "^2.6.2",
+    "express": "^4.21.2",
+    "zca-js": "^2.2.0",
+    "zod": "3.25.76"
+  },
+  "overrides": {
+    "@hono/node-server": "2.1.0"
+  }
+}
